@@ -235,14 +235,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__bear-name { font-family: var(--font-title); font-size: 30px; fill: var(--pink-title); }
 .hero__name {
   font-family: var(--font-title); font-weight: 400; color: var(--pink-title);
-  font-size: 3.1rem; line-height: 1.4; margin: 6px 0 0;
+  font-size: min(3.1rem, 14vw); line-height: 1.4; margin: 6px 0 0;
   text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(247, 183, 200, .55);
 }
 .hero__age { margin: 2px 0 10px; font-size: 1.15rem; font-weight: 700; }
 .hero__date {
   display: inline-block; margin: 4px 0 0; padding: 8px 22px;
   background: var(--yellow); border-radius: 999px;
-  font-weight: 700; font-size: 1.4rem; letter-spacing: .08em; color: var(--text);
+  font-weight: 700; font-size: min(1.4rem, 6.2vw); white-space: nowrap; max-width: 100%; letter-spacing: .08em; color: var(--text);
   box-shadow: 0 6px 0 #F2B85C;
 }
 .hero__scroll { margin: 26px 0 0; font-size: .9rem; color: var(--text-soft); animation: bob 2s ease-in-out infinite; }
@@ -259,9 +259,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .invite__sign { font-family: var(--font-title); font-size: 1.25rem; color: var(--bear); margin: 8px 0 0; }
 
 /* ---------- 5.4 Đếm ngược ---------- */
-.countdown__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+/* minmax(0, 1fr): 4 cột luôn chia đều, không bị chữ to đẩy cột cuối ra ngoài màn hình */
+.countdown__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2.6vw, 10px); margin-top: 14px; }
 .cd-balloon {
-  position: relative; aspect-ratio: 5 / 6;
+  position: relative; aspect-ratio: 5 / 6; min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
   box-shadow: inset -8px -10px 0 rgba(0, 0, 0, .06), 0 8px 16px rgba(200, 120, 140, .18);
@@ -282,8 +283,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cd-pink { background: var(--pink); }
 .cd-yellow { background: var(--yellow); }
 .cd-mint { background: var(--mint); }
-.cd-num { font-size: 1.7rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.cd-label { font-size: .82rem; font-weight: 700; }
+.cd-num { font-size: min(1.7rem, 7.4vw); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cd-label { font-size: min(.82rem, 3.7vw); font-weight: 700; }
 .countdown__done {
   font-size: 1.25rem; font-weight: 700; color: var(--pink-title);
   background: #fff; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
